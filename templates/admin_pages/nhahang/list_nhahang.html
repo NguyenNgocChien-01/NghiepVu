@@ -1,0 +1,174 @@
+{% extends 'admin_pages/index.html' %}
+{% load static %}
+{% load currency_filters %}
+{% block content %}
+  <div class="pc-container">
+    <div class="pc-content">
+      <div class="card-body">
+        <!-- Hiển thị thông báo lỗi nếu có -->
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <div class="text-end p-4 pb-0">
+          <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNhaHangModal">
+            <i class="ti ti-plus f-18"></i> Thêm Nhà Hàng
+          </a>
+        </div>
+        <div class="table-responsive">
+          <div class="datatable-wrapper datatable-loading no-footer searchable fixed-columns">
+            <div class="datatable-top">
+              <div class="datatable-dropdown"></div>
+              <div class="datatable-search">
+               <form class="px-3" method="get" action="{% url 'list_nhahang' %}">
+                <div class="d-flex gap-2 align-items-stretch">
+                  <input id="searchInput" name="keyword" class="form-control search_data"
+                        placeholder="Tìm nhà hàng..." type="search"
+                        title="Search within table" aria-controls="pc-dt-simple"
+                        value="{% if keyword %}{{ keyword }}{% endif %}"
+                        >
+                  <button type="submit" id="searchButton" class="btn btn-primary">Search</button>
+                </div>
+              </form>
+              </div>
+            </div>
+            <div class="datatable-container">
+              <table class="table table-hover datatable-table" id="pc-dt-simple">
+                <thead>
+                  <tr>
+                    <th style="width: 3.888888888888889%;"></th>
+                    <th style="width: 11.6666666666666665%;">Tên</th>
+                    <th style="width: 18.88888888888889%;">Địa chỉ</th>
+                    <th style="width: 8.6666666666666665%;">Giá món ăn</th>
+                    <th style="width: 18.88888888888889%;">Địa điểm</th>
+                    <th style="width: 18.88888888888889%;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% if nhahangs %}
+                    {% for nhahang in nhahangs %}
+                      <tr data-index="0">
+                        <td>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                          </div>
+                        </td>
+                        <td>
+                          <div class="row">
+                            <div class="col-auto pe-0"></div>
+                            <div class="col">
+                              <h6 class="mb-1">{{ nhahang.tenNhaHang }}</h6>
+                             
+                            </div>
+                          </div>
+                        </td>
+                        <td>  <p class="text-muted f-12 mb-0">{{ nhahang.diaChi }}</p></td>
+                        <td><p class="text-muted f-12 mb-0">{{ nhahang.giaMonAn|vnd }}</p></td>
+                        <td><p class="text-muted f-12 mb-0">{{ nhahang.diaDiem.tenDiaDiem }}</p></td>
+                        <td>
+                          <ul class="list-inline me-auto mb-0">
+                            <li class="list-inline-item align-bottom" data-bs-toggle="tooltip" aria-label="View">
+                              <a href="#" class="avtar avtar-xs btn-link-secondary" data-bs-toggle="modal" data-bs-target="#cust-modal">
+                                <i class="ti ti-eye f-18"></i>
+                              </a>
+                            </li>
+                            <li class="list-inline-item align-bottom" data-bs-toggle="tooltip" aria-label="Edit">
+                              <a href="#" class="avtar avtar-xs btn-link-primary edit-nha-hang-btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editNhaHangModal"
+                                data-id="{{ nhahang.id }}"
+                                data-ten="{{ nhahang.tenNhaHang }}"
+                                data-diachi="{{ nhahang.diaChi }}"
+                                data-gia="{{ nhahang.giaMonAn }}"
+                                data-diadiem="{{nhahang.diaDiem.id}}">
+                           
+                                <i class="ti ti-edit-circle f-18"></i>
+                              </a>
+                            </li>
+                            <li class="list-inline-item align-bottom  " data-bs-toggle="tooltip" aria-label="Delete">
+                               <a href="{% url 'delete_nhahang' nhahang.id %}" class="avtar avtar-xs btn-link-danger delete" >
+                                <i class="ti ti-trash f-18"></i>
+                              </a>
+                            </li>
+                          </ul>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  {% else %}
+                    <p  class="no-data-message">Không có nhà hàng nào để hiển thị.</p>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+            <div class="datatable-bottom"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Thêm Địa Điểm -->
+      <div class="modal fade" id="addNhaHangModal" tabindex="-1" aria-labelledby="addNhaHangModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addNhaHangModalLabel">Thêm Nhà Hàng</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              {% include 'admin_pages/nhahang/add_nhahang.html' %}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+              <button type="submit" form="addNhaHangForm" class="btn btn-primary">Thêm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+       <!-- Modal Sửa Nhà Hàng -->
+      <div class="modal fade" id="editNhaHangModal" tabindex="-1" aria-labelledby="editNhaHangModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id=editdNhaHangModalLabel">Sửa Thông Tin</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              {% include 'admin_pages/nhahang/edit_nhahang.html'  %}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+              <button type="submit" form="editNhaHangForm" class="btn btn-primary">Sửa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+ document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.edit-nha-hang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const id = this.dataset.id;
+      const ten = this.dataset.ten;
+      const diachi = this.dataset.diachi;
+      const gia = this.dataset.gia;
+      const diadiem = this.dataset.diadiem;
+
+      // Gán dữ liệu vào form sửa
+      document.getElementById('editNhaHangForm').action = `edit/${id}/`;
+      document.getElementById('edit_id_tenNhaHang').value = ten;
+      document.getElementById('edit_id_diaChi').value = diachi;
+      document.getElementById('edit_id_giaMonAn').value = gia;
+
+      const select = document.querySelector('#editNhaHangForm select[name="diaDiem"]');
+      if (select) {
+        select.value = diadiem;
+      }
+    });
+  });
+});
+
+</script>
+
+
+{% endblock %}

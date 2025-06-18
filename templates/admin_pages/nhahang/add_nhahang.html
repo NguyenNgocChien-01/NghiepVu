@@ -1,0 +1,26 @@
+<!-- admin_pages/nhahang/add_nhahang_form.html -->
+<form id="addNhaHangForm" method="POST" action="{% url 'add_nhahang' %}">
+    {% csrf_token %}
+    <div class="form-group">
+        <label class="form-label" for="id_tenNhaHang">Tên </label>
+        <input type="text" class="form-control" id="id_tenNhaHang" name="tenNhaHang" placeholder="Tên nhà hàng" required>
+    </div>
+    <div class="form-group">
+        <label class="form-label" for="id_diaChi">Địa chỉ</label>
+        <input type="text" class="form-control" id="id_diaChi" name="diaChi" placeholder="Địa chỉ nhà hàng">
+    </div>
+    <div class="form-group mb-0">
+        <label class="form-label" for="id_giaMonAn">Giá</label>
+        <input class="form-control" id="id_giaMonAn" name="giaMonAn" rows="3" placeholder="Giá món ăn">
+    </div>
+    <br>
+     <div class="form-group mb-0">
+    <label class="form-label"  for="diaDiem">Địa Điểm</label>
+    <select name="diaDiem" class="form-control" required>
+      <option value="" disabled selected> Chọn địa điểm </option>
+      {% for diadiem in diadiems %}
+        <option value="{{ diadiem.id }}">{{ diadiem.tenDiaDiem }}</option>
+      {% endfor %}
+    </select>
+     </div>
+</form>

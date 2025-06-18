@@ -1,0 +1,165 @@
+{% extends 'admin_pages/index.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="pc-container">
+    <div class="pc-content">
+      <div class="card-body">
+        <!-- Hiển thị thông báo lỗi nếu có -->
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <div class="text-end p-4 pb-0">
+          <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDiaDiemModal">
+            <i class="ti ti-plus f-18"></i> Thêm Địa Điểm
+          </a>
+        </div>
+        <div class="table-responsive">
+          <div class="datatable-wrapper datatable-loading no-footer searchable fixed-columns">
+            <div class="datatable-top">
+              <div class="datatable-dropdown"></div>
+              <div class="datatable-search d-flex gap-2">
+             <form class="px-3" method="get" action="{% url 'search_diadiem' %}">
+                <div class="d-flex gap-2 align-items-stretch">
+                  <input id="searchInput" name="keyword" class="form-control search_data"
+                        placeholder="Tìm địa điểm..." type="search"
+                        title="Search within table" aria-controls="pc-dt-simple"
+                        value="{% if keyword %}{{ keyword }}{% endif %}">
+                  <button type="submit" id="searchButton" class="btn btn-primary">Search</button>
+                </div>
+              </form>
+             </div>
+            
+               
+            </div>
+            <div class="datatable-container">
+              <table class="table table-hover datatable-table" id="pc-dt-simple">
+                <thead>
+                  <tr>
+                    <th style="width: 3.888888888888889%;"></th>
+                    <th style="width: 5.6666666666666665%;">Tên</th>
+                    <th style="width: 28.88888888888889%;">Mô tả</th>
+                    <th style="width: 8.88888888888889%;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% if diadiems %}
+                    {% for diadiem in diadiems %}
+                      <tr data-index="0">
+                        <td>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                          </div>
+                        </td>
+                        <td>
+                          <div class="row">
+                            <div class="col-auto pe-0"></div>
+                            <div class="col">
+                              <h6 class="mb-1">{{ diadiem.tenDiaDiem }}</h6>
+                              <p class="text-muted f-12 mb-0">{{ diadiem.diaChi }}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td><p class="text-muted f-12 mb-0">{{ diadiem.moTa }}</p></td>
+                        <td>
+                          <ul class="list-inline me-auto mb-0">
+                            <li class="list-inline-item align-bottom" data-bs-toggle="tooltip" aria-label="View">
+                              <a href="#" class="avtar avtar-xs btn-link-secondary" data-bs-toggle="modal" data-bs-target="#cust-modal">
+                                <i class="ti ti-eye f-18"></i>
+                              </a>
+                            </li>
+                            <li class="list-inline-item align-bottom" data-bs-toggle="tooltip" aria-label="Edit">
+                              <a href="#" class="avtar avtar-xs btn-link-primary edit-dia-diem-btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editDiaDiemModal"
+                                data-id="{{ diadiem.id }}"
+                                data-ten="{{ diadiem.tenDiaDiem }}"
+                                data-diachi="{{ diadiem.diaChi }}"
+                                data-mota="{{ diadiem.moTa }}">
+                                <i class="ti ti-edit-circle f-18"></i>
+                              </a>
+                            </li>
+                            <li class="list-inline-item align-bottom  " data-bs-toggle="tooltip" aria-label="Delete">
+                               <a href="{% url 'delete_diadiem' diadiem.id %}" class="avtar avtar-xs btn-link-danger delete" >
+                                <i class="ti ti-trash f-18"></i>
+                              </a>
+                            </li>
+                          </ul>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  {% else %}
+                  <p class="no-data-message">Không có địa điểm nào để hiển thị.</p>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+            <div class="datatable-bottom"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Thêm Địa Điểm -->
+      <div class="modal fade" id="addDiaDiemModal" tabindex="-1" aria-labelledby="addDiaDiemModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addDiaDiemModalLabel">Thêm Địa Điểm</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              {% include 'admin_pages/diadiem/add_diadiem.html' %}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+              <button type="submit" form="addDiaDiemForm" class="btn btn-primary">Thêm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+       <!-- Modal Sửa Địa Điểm -->
+      <div class="modal fade" id="editDiaDiemModal" tabindex="-1" aria-labelledby="editDiaDiemModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id=editdDiaDiemModalLabel">Sửa Địa Điểm</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              {% include 'admin_pages/diadiem/edit_diadiem.html'  %}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+              <button type="submit" form="editDiaDiemForm" class="btn btn-primary">Sửa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const editButtons = document.querySelectorAll('.edit-dia-diem-btn');
+  const form = document.getElementById('editDiaDiemForm');
+
+  editButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.id;
+      const ten = button.dataset.ten;
+      const diaChi = button.dataset.diachi;
+      const moTa = button.dataset.mota;
+
+      // Gán dữ liệu vào các input
+      form.action = `edit/${id}/`;  // cập nhật action
+      form.querySelector('#id_tenDiaDiem').value = ten;
+      form.querySelector('#id_diaChi').value = diaChi;
+      form.querySelector('#id_moTa').value = moTa;
+    });
+  });
+});
+</script>
+
+
+{% endblock %}

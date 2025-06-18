@@ -1,0 +1,27 @@
+
+<form id="editKhuVuiChoiForm" method="POST">
+   {% csrf_token %}
+    <div class="form-group">
+        <label class="form-label" for="id_tenKhuVuiChoi">Tên </label>
+        <input type="text" class="form-control" id="edit_id_tenKhuVuiChoi" name="tenKhuVuiChoi" placeholder="Tên khu vui chơi" required>
+    </div>
+    <div class="form-group">
+        <label class="form-label" for="id_diaChi">Địa chỉ</label>
+        <input type="text" class="form-control" id="edit_id_diaChi" name="diaChi" placeholder="Địa chỉ khu vui chơi">
+    </div>
+    <div class="form-group mb-0">
+        <label class="form-label" for="id_giaMonAn">Giá</label>
+        <input class="form-control" id="edit_id_giaVe" name="giaVe" rows="3" placeholder="Giá vé">
+    </div>
+    <br>
+
+    <div class="form-group mb-0">
+  <label class="form-label" for="edit_diaDiemSelect">Địa Điểm</label>
+  <select id="edit_diaDiemSelect" name="diaDiem" class="form-control" required>
+    <option value="" disabled> Chọn địa điểm </option>
+    {% for diadiem in diadiems %}
+      <option value="{{ diadiem.id }}">{{ diadiem.tenDiaDiem }}</option>
+    {% endfor %}
+  </select >
+    </div>
+</form>

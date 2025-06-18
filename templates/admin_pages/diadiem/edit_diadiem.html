@@ -1,0 +1,16 @@
+<!-- admin_pages/diadiem/add_diadiem_form.html -->
+<form id="editDiaDiemForm" method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label class="form-label" for="id_tenDiaDiem">Tên địa điểm</label>
+        <input type="text" class="form-control" id="id_tenDiaDiem" name="tenDiaDiem" placeholder="Tên địa điểm" required>
+    </div>
+    <div class="form-group">
+        <label class="form-label" for="id_diaChi">Địa chỉ</label>
+        <input type="text" class="form-control" id="id_diaChi" name="diaChi" placeholder="Địa chỉ địa điểm">
+    </div>
+    <div class="form-group mb-0">
+        <label class="form-label" for="id_moTa">Mô tả</label>
+        <textarea class="form-control" id="id_moTa" name="moTa" rows="3" placeholder="Mô tả về địa điểm"></textarea>
+    </div>
+</form>

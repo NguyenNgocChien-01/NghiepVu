@@ -1,0 +1,20 @@
+.search_data {
+    width: 200px; /* hoặc bất kỳ giá trị nào bạn muốn */
+    max-width: 100%; /* Đảm bảo không vượt quá khung chứa */
+    display: inline-block; /* Giữ ô search không bị chiếm nguyên dòng */
+}
+
+.search_data,
+#searchButton {
+  height: 40px;  /* hoặc dùng height: 100%; để tự căng theo form nếu có padding phù hợp */
+  padding: 0.375rem 0.75rem; /* giống Bootstrap */
+  font-size: 0.8rem;
+}
+
+.no-data-message {
+  color: #3c3c3c;
+  padding: 12px 20px;
+  border-radius: 4px;
+  text-align: left;
+  font-weight: 500;
+}
